@@ -1,0 +1,433 @@
+
+/* Basic layout */
+.yt-body {
+  background: #f9f9f9;
+  color: #0f0f0f;
+}
+
+.yt-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+/* Header */
+.yt-header .navbar {
+  height: 56px;
+}
+
+.yt-logo {
+  width: 32px;
+  height: 24px;
+  background: #ff0033;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.yt-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.yt-icon-btn {
+  border-radius: 999px;
+}
+
+/* Search */
+.yt-search-group {
+  width: min(720px, 100%);
+}
+
+.yt-search-input {
+  border-radius: 999px 0 0 999px;
+}
+
+.yt-search-btn {
+  border-radius: 0 999px 999px 0;
+}
+
+/* Sidebar */
+.yt-sidebar {
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow: auto;
+}
+
+.yt-side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 2px 8px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #0f0f0f;
+}
+
+.yt-side-link i {
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+}
+
+.yt-side-link:hover {
+  background: #f2f2f2;
+}
+
+.yt-side-link.active {
+  background: #eaeaea;
+  font-weight: 600;
+}
+
+/* Main */
+.yt-main {
+  min-width: 0;
+}
+
+.yt-chips {
+  position: sticky;
+  top: 56px;
+  z-index: 10;
+}
+
+.yt-scroll-row::-webkit-scrollbar {
+  height: 8px;
+}
+.yt-scroll-row::-webkit-scrollbar-thumb {
+  background: #d6d6d6;
+  border-radius: 999px;
+}
+
+.yt-chip {
+  background: #f2f2f2;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.yt-chip.active {
+  background: #0f0f0f;
+  color: #fff;
+  border-color: #0f0f0f;
+}
+
+/* Video card */
+.yt-card {
+  border: 0;
+  background: transparent;
+}
+
+.yt-thumb {
+  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.yt-meta {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.yt-channel-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.yt-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yt-subtitle {
+  margin: 4px 0 0 0;
+  color: #606060;
+  font-size: 0.85rem;
+}
+
+.yt-kebab {
+  border-radius: 999px;
+}
+
+/* Sidebar collapsed mode */
+.yt-collapsed .yt-layout {
+  grid-template-columns: 84px 1fr;
+}
+
+.yt-collapsed .yt-side-link span {
+  display: none;
+}
+
+.yt-collapsed .yt-side-link {
+  justify-content: center;
+  padding: 12px;
+}
+
+@media (max-width: 992px) {
+  .yt-layout {
+    grid-template-columns: 84px 1fr;
+  }
+  .yt-side-link span {
+    display: none;
+  }
+  .yt-side-link {
+    justify-content: center;
+  }
+}
+.yt-avatar-wrap{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+}
+
+.yt-avatar{
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.yt-avatar-fallback{
+  background: #ff0033;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.yt-avatar-md{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yt-avatar-guest{
+  background: #065fd4;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Video grid (video-list style) ===== */
+.videos-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+
+}
+
+.video-card-link{
+  text-decoration: none;
+  color: inherit;
+}
+
+.video-card{
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.video-card:hover{
+  transform: translateY(-2px);
+}
+
+.thumbnail{
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  background-color: #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.thumbnail img{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-duration{
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 3px 4px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.video-info{
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.channel-avatar{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ccc;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  /* fallback letter */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+}
+
+.channel-avatar.fallback{
+  background-color: #ff0000;
+}
+
+.channel-avatar img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-details{
+  flex: 1;
+  min-width: 0;
+}
+
+.video-title{
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.channel-name,
+.video-meta{
+  color: #606060;
+  font-size: 14px;
+}
+
+.videos-no-results{
+  margin-top: 16px;
+  font-size: 14px;
+  color: #606060;
+  display: none;
+}
+
+/* ===== Chips row ===== */
+.yt-chips { position: sticky; top: 56px; z-index: 10; }
+.yt-scroll-row {
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.yt-scroll-row::-webkit-scrollbar { display: none; }
+
+/* ===== Chip button (YouTube-like) ===== */
+.yt-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  border: 0 !important;
+  outline: 0;
+  background: #f2f2f2 !important;
+  color: #0f0f0f !important;
+
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Active = black pill */
+.yt-chip.active {
+  background: #0f0f0f !important;
+  color: #ffffff !important;
+}
+
+/* text must be above the feedback fill */
+.yt-chip__text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== YouTube touch feedback shape ===== */
+.yt-spec-touch-feedback-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* the fill layer */
+.yt-spec-touch-feedback-shape__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity .15s ease, transform .15s ease;
+
+  /* default hover fill */
+  background: rgba(0,0,0,.08);
+}
+
+/* hover */
+.yt-chip:hover .yt-spec-touch-feedback-shape__fill {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* press (stronger) */
+.yt-chip:active .yt-spec-touch-feedback-shape__fill {
+  opacity: 1;
+  transform: scale(1);
+  background: rgba(0,0,0,.14);
+}
+
+/* if chip is active (black), use white feedback fill */
+.yt-chip.active .yt-spec-touch-feedback-shape__fill {
+  background: rgba(255,255,255,.16);
+}
+.yt-chip.active:active .yt-spec-touch-feedback-shape__fill {
+  background: rgba(255,255,255,.22);
+}
+

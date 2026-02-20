@@ -1,0 +1,338 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,0,0,0.02) 0%, transparent 70%);
+  animation: pulse 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+  50% { transform: scale(1.1) rotate(180deg); opacity: 0.5; }
+}
+
+.login-container {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: 48px 40px 40px;
+  max-width: 450px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.youtube-logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 500;
+  color: #030303;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: transform 0.3s ease;
+}
+
+.youtube-logo:hover {
+  transform: scale(1.05);
+}
+
+.youtube-icon {
+  background: linear-gradient(135deg, #FF0000 0%, #cc0029 100%);
+  color: #ffffff;
+  padding: 10px 26px;
+  border-radius: 8px;
+  margin-right: 10px;
+  font-weight: 700;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.youtube-logo:hover .youtube-icon {
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-header h1 {
+  font-size: 26px;
+  font-weight: 400;
+  color: #030303;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.login-header p {
+  font-size: 15px;
+  color: #606060;
+  font-weight: 400;
+}
+
+.error-message {
+  background: linear-gradient(135deg, #fef7f7 0%, #fce8e6 100%);
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  color: #d93025;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.error-message::before {
+  content: "⚠";
+  margin-right: 10px;
+  font-size: 20px;
+  color: #ea4335;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #202124;
+  margin-bottom: 10px;
+  letter-spacing: 0.1px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Roboto', Arial, sans-serif;
+  color: #030303;
+  background: #ffffff;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.form-group input:focus {
+  border-color: #FF0000;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.form-group input:hover:not(:focus) {
+  border-color: #9ca3af;
+  background: #fafafa;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 16px;
+}
+
+.btn-create {
+  color: #FF0000;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-create::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 0, 0, 0.08);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-create:hover::before {
+  width: 200%;
+  height: 200%;
+}
+
+.btn-create:hover {
+  background: rgba(255, 0, 0, 0.06);
+  color: #d90029;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #FF0000 0%, #cc0029 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(255, 0, 0, 0.25);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-login:hover::before {
+  left: 100%;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #d90029 0%, #a80021 100%);
+  box-shadow: 0 4px 16px rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+}
+
+.guest-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #606060;
+}
+
+.guest-link a {
+  color: #065fd4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.guest-link a:hover {
+  color: #FF0000;
+  text-decoration: underline;
+}
+
+.footer-note {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: #606060;
+  line-height: 1.6;
+}
+
+.footer-note a {
+  color: #065fd4;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-note a:hover {
+  color: #FF0000;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 36px 28px;
+    border-radius: 12px;
+  }
+
+  .youtube-logo {
+    font-size: 28px;
+  }
+
+  .youtube-icon {
+    padding: 8px 12px;
+    font-size: 20px;
+  }
+
+  .login-header h1 {
+    font-size: 22px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .btn-login,
+  .btn-create {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
